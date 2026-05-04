@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Cumpleaños Especial 💜</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', 'Georgia', serif;
+            background: linear-gradient(135deg, #f9f7f4 0%, #faf8f6 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(139, 69, 192, 0.15);
+            padding: 40px;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hidden {
+            display: none !important;
+            visibility: hidden !important;
+        }
+
+        /* ===== LOGIN ===== */
+        .login-screen {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 300px;
+        }
+
+        .login-screen .input-group {
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: 'Segoe UI', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #8b45c0;
+            box-shadow: 0 0 0 3px rgba(139, 69, 192, 0.1);
+        }
+
+        .error-message {
+            color: #d32f2f;
+            font-size: 14px;
+            margin-top: 10px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* ===== BOTONES ===== */
+        .btn {
+            background: linear-gradient(135deg, #8b45c0 0%, #a855d8 100%);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(139, 69, 192, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* ===== PANTALLAS DE CONTENIDO ===== */
+        .content-screen {
+            display: block;
+        }
+
+        /* ===== PREGUNTAS ===== */
+        .question-container {
+            margin-top: 30px;
+        }
+
+        .question-text {
+            font-size: 18px;
+            color: #8b45c0;
+            margin-bottom: 20px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .attempt-counter {
+            background: #f5f0ff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .hints-container {
+            background: #fff3e0;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .hint-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .hint-option {
+            padding: 12px 16px;
+            background: white;
+            border: 2px solid #ff9800;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .hint-option:hover {
+            background: #fff3e0;
+        }
+
+        .hint-option.correct {
+            background: #4caf50;
+            color: white;
+            border-color: #4caf50;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .feedback.success {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .feedback.error {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        /* ===== PANTALLA PORCENTAJE ===== */
+        .percentage-screen {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .percentage-circle {
+            width: 200px;
+            height: 200px;
+            margin: 30px auto;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .percentage-circle.full {
+            background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+        }
+
+        .percentage-circle.partial {
+            background: linear-gradient(135deg, #ff9800 0%, #ffb74d 100%);
+        }
+
+        h1 {
+            color: #8b45c0;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        h2 {
+            color: #8b45c0;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        p {
+            color: #666;
+            line-height: 1.8;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- PANTALLA LOGIN -->
+        <div id="loginScreen" class="login-screen">
+            <div class="input-group">
+                <input 
+                    type="password" 
+                    id="passwordInput" 
+                    placeholder="Contraseña"
+                    onkeypress="if(event.key==='Enter') checkPassword()"
+                    autofocus
+                >
+            </div>
+            <button class="btn" onclick="checkPassword()" style="width: 100%;">Aceptar</button>
+            <div id="errorMsg" class="error-message hidden" style="margin-top: 15px;"></div>
+        </div>
+
+        <!-- EXPLICACIÓN DEL JUEGO (pre-preguntas) -->
+        <div id="gameExplanationScreen" class="content-screen hidden">
+            <div style="line-height: 2; font-size: 16px; color: #333; margin-bottom: 30px;">
+                <p>Te explico lo que tienes entre las manos. Necesito primero que respires profundamente y que disfrutes de esto porque es solo nuestro.</p>
+
+                <p style="margin-top: 20px;">Ahora te pido que te concentres lo máximo que puedas. No sé cómo explicarlo exactamente, pero de pronto que quiero entregarte tu regalo he tenido que enviarle esto mismo a otra persona, físicamente igual que tú… por fuera sois la misma persona. Lo más loco es que ella afirma ser tú y tú supongo que afirmas ser ella, no lo sé. Pero solo existe una Mon, la que me conoce, la que estuvo conmigo en cada momento y sostuvo lo nuestro.</p>
+
+                <p style="margin-top: 20px;"><strong>Aquí viene lo importante: una es la verdadera. La otra es una impostora.</strong></p>
+
+                <p style="margin-top: 20px;">Por eso necesito que juegues conmigo. Solo tú puedes pasar esta prueba (si eres la verdadera) porque formaste parte de cada respuesta. Voy a hacerte preguntas sobre nosotros —esas preguntas que solo quién realmente me conoce puede contestar—. Detalles nuestros, momentos que compartimos, cosas que nadie más sabe. Con cada pregunta que aciertes, estarás demostrándome que eres TÚ y que eres la Mon real, no la impostora. Y si las aciertas todas, tendrás acceso a tus regalos. <strong>Solo la Mon verdadera puede recibirlo.</strong></p>
+
+                <p style="margin-top: 20px;">Confío en ti al 100%. Porque aunque haya mil versiones falsas de ti en este universo, estoy seguro de que las podría identificar. <strong>Eres irrepetible.</strong></p>
+
+                <p style="margin-top: 20px;">Así que... ¿estás lista para demostrarme que eres la verdadera? ¿Comenzamos? 💜</p>
+            </div>
+
+            <button class="btn" onclick="startQuestions()" style="width: 100%;">Vamos →</button>
+        </div>
+
+        <!-- PANTALLA PREGUNTAS (1-7) -->
+        <div id="questionScreen" class="content-screen hidden">
+            <h2 id="questionNumber"></h2>
+            
+            <div class="question-container">
+                <div class="question-text" id="questionText"></div>
+                <div class="attempt-counter">
+                    <span id="attemptText">Intentos restantes: 3</span>
+                </div>
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="answerInput" 
+                        placeholder="Tu respuesta..."
+                        onkeypress="if(event.key==='Enter') submitAnswer()"
+                        autofocus
+                    >
+                </div>
+                <div id="feedback"></div>
+                
+                <!-- RESPUESTA OFICIAL (se muestra después de acertar) -->
+                <div id="officialAnswerContainer" class="hidden" style="background: #e8f5e9; padding: 15px; border-radius: 8px; margin: 15px 0; border-left: 4px solid #4caf50;">
+                    <p style="margin: 0; color: #2e7d32; font-weight: bold;">✅ Respuesta correcta: <span id="officialAnswerText"></span></p>
+                </div>
+                
+                <!-- PISTAS -->
+                <div id="hintsContainer" class="hints-container hidden">
+                    <p>No te preocupes, te doy una pista. Elige la opción correcta:</p>
+                    <div class="hint-options" id="hintOptions"></div>
+                </div>
+
+                <button class="btn" onclick="submitAnswer()" id="submitBtn" style="width: 100%; margin-top: 15px;">Responder</button>
+                
+                <button class="btn" onclick="nextQuestionFromButton()" id="nextBtn" style="width: 100%; margin-top: 15px; background: #4caf50; display: none;">Siguiente →</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA PARIS FOLLOW-UP (solo si acierta P4) -->
+        <div id="parisFollowupScreen" class="content-screen hidden">
+            <div style="background: #f5f0ff; padding: 20px; border-radius: 10px; margin-bottom: 30px;">
+                <p id="parisFollowupText"></p>
+            </div>
+
+            <div id="parisInputContainer">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="parisFollowupInput" 
+                        placeholder="Tu respuesta..."
+                        onkeypress="if(event.key==='Enter') submitParisFollowup()"
+                        autofocus
+                    >
+                </div>
+
+                <button class="btn" onclick="submitParisFollowup()" style="width: 100%; margin-top: 15px;">Responder</button>
+            </div>
+
+            <div id="parisFollowupFeedback"></div>
+        </div>
+
+        <!-- PANTALLA ADORNO (respuestas abiertas P6 y P7) -->
+        <div id="adornoScreen" class="content-screen hidden">
+            <div style="background: linear-gradient(135deg, #f5f0ff 0%, #ede7f6 100%); padding: 40px 20px; border-radius: 15px; text-align: center;">
+                <p id="adornoText" style="font-size: 18px; color: #8b45c0; line-height: 1.8; font-weight: 500;"></p>
+            </div>
+
+            <button class="btn" onclick="proceedFromAdorno()" style="width: 100%; margin-top: 30px;">Continuar →</button>
+        </div>
+
+        <!-- PANTALLA PREGUNTA BONUS (No cuenta como puntuación) -->
+        <div id="bonusQuestionScreen" class="content-screen hidden">
+            <h2 id="bonusQuestionNumber" style="color: #8b45c0; margin-bottom: 10px;">⭐ Pregunta Bonus</h2>
+            
+            <div class="question-container">
+                <div style="color: #ff9800; font-weight: bold; font-size: 12px; margin-bottom: 15px; text-align: center;">
+                    Esta pregunta no cuenta como puntuación
+                </div>
+
+                <div class="question-text" id="bonusQuestionText"></div>
+
+                <div class="attempt-counter">
+                    <span id="bonusAttemptText">Intentos restantes: 3</span>
+                </div>
+
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="bonusAnswerInput" 
+                        placeholder="Tu respuesta..."
+                        onkeypress="if(event.key==='Enter') submitBonusAnswer()"
+                        autofocus
+                    >
+                </div>
+
+                <div id="bonusFeedback"></div>
+
+                <!-- PISTAS BONUS -->
+                <div id="bonusHintsContainer" class="hints-container hidden">
+                    <p>No te preocupes, te doy una pista. Elige la opción correcta:</p>
+                    <div class="hint-options" id="bonusHintOptions"></div>
+                </div>
+
+                <button class="btn" onclick="submitBonusAnswer()" id="bonusSubmitBtn" style="width: 100%; margin-top: 15px;">Responder</button>
+                
+                <button class="btn" onclick="skipBonusQuestion()" id="bonusSkipBtn" style="width: 100%; margin-top: 15px; background: #999; display: none;">Saltar pregunta bonus →</button>
+            </div>
+        </div>
+
+        <div id="percentageScreen" class="content-screen hidden percentage-screen">
+            <h1>Análisis de Respuestas</h1>
+            
+            <div id="percentageCircle" class="percentage-circle full">
+                <span id="percentageValue">100%</span>
+            </div>
+
+            <p id="percentageMessage" style="font-size: 18px; margin-bottom: 30px;"></p>
+
+            <div id="percentageAction"></div>
+        </div>
+
+        <!-- PANTALLA 100% CONSEGUIDO -->
+        <div id="success100Screen" class="content-screen hidden">
+            <div style="text-align: center;">
+                <h1 style="color: #8b45c0; font-size: 48px; margin-bottom: 20px;">🎉 ¡100%! 💜</h1>
+                <p style="font-size: 18px; color: #333; line-height: 1.8;">
+                    Lo sabía. Eres inconfundible.
+                    <br><br>
+                    Solo tú podías acertar todas las respuestas.
+                </p>
+            </div>
+
+            <button class="btn" onclick="proceedFrom100Screen()" style="width: 100%; margin-top: 30px;">Continuar →</button>
+        </div>
+
+        <!-- PÁRRAFO "RECUERDAS CUANDO..." (aparece después del porcentaje) -->
+        <div id="remembersScreen" class="content-screen hidden">
+            <div style="line-height: 2; font-size: 16px; color: #333; margin-bottom: 30px;">
+                <p>Aunque muchas veces nos faltaron las palabras necesarias en otros muchos momentos nos sobraron instantes de conexión y química genuina. Algo que solo tú y yo entendimos y vivimos así.</p>
+
+                <p style="margin-top: 20px;">En cierta manera, aquí todas mis respuestas se han validado con las tuyas... <strong>Te das cuenta que no "cambiaríamos nada" de nosotros?</strong> No hablo de lo que pasó ni de si pudimos dar más o hacerlo diferente. Hablo de cómo nos vemos uno al otro. De cómo nos conocemos. De cómo nos reímos. De quiénes somos cuando estamos juntos.</p>
+
+                <p style="margin-top: 20px;">Recuerdas que te dije que si algún se me borraban todos mis recuerdos, si solo tuviera una sola bala y una única oportunidad de preguntarle a una persona para que me explicase: quién soy, como he vivido y como he caminado mis pasos, te llamaría a ti. Una historia contada a través de tus ojos, explicando quién soy y quienes hemos sido.</p>
+            </div>
+
+            <button class="btn" onclick="proceedFromRemembersScreen()" style="width: 100%;">Continuar →</button>
+        </div>
+
+        <!-- PANTALLA AVISO PREGUNTA EXTRA -->
+        <div id="extraQuestionWarningScreen" class="content-screen hidden">
+            <div style="background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); padding: 40px 20px; border-radius: 15px; text-align: center;">
+                <h2 style="color: #e65100; margin-top: 0;">Espera...</h2>
+                <p style="font-size: 16px; color: #333; line-height: 1.8; margin-bottom: 0;">
+                    Parece que hay algunos detalles que no recordabas perfectamente. 
+                    <br><br>
+                    No te preocupes. Tenemos una pregunta más. Una última oportunidad para demostrar que eres tú.
+                    <br><br>
+                    <strong style="color: #e65100;">Todo o nada.</strong> 💜
+                </p>
+            </div>
+
+            <button class="btn" onclick="showExtraQuestion()" style="width: 100%; margin-top: 30px;">Vamos →</button>
+        </div>
+
+        <!-- PANTALLA PREGUNTA EXTRA (si <100%) -->
+        <div id="extraQuestionScreen" class="content-screen hidden">
+            <h2 id="extraQuestionNumber">Una Pregunta Más</h2>
+            
+            <div class="question-container">
+                <div class="question-text" id="extraQuestionText"></div>
+                <div class="attempt-counter">
+                    <span id="extraAttemptText">Intentos restantes: 3</span>
+                </div>
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="extraAnswerInput" 
+                        placeholder="Tu respuesta..."
+                        onkeypress="if(event.key==='Enter') submitExtraAnswer()"
+                        autofocus
+                    >
+                </div>
+                <div id="extraFeedback"></div>
+                
+                <!-- PISTAS PREGUNTA EXTRA -->
+                <div id="extraHintsContainer" class="hints-container hidden">
+                    <p>Te doy una pista. Elige la opción correcta:</p>
+                    <div class="hint-options" id="extraHintOptions"></div>
+                </div>
+
+                <button class="btn" onclick="submitExtraAnswer()" style="width: 100%; margin-top: 15px;">Responder</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA VÍDEO CARRUSEL - PARTE 1: TEXTO PERSONAL -->
+        <div id="videoTextScreen" class="content-screen hidden">
+            <div style="line-height: 2; font-size: 16px; color: #333; margin-bottom: 30px;">
+                <p>Nos dimos cuenta casi desde Roma. Nos conocimos donde más nos sentíamos vivos y desde nos más unía la ilusión de sumar experiencias juntos. En mi caso, y que creo que en el tuyo también, los días y las semanas eran mejores sabiendo que teníamos en el horizonte un viaje, mientras ya planeábamos y soñábamos con el siguiente.</p>
+
+                <p style="margin-top: 20px;">Tu primer regalo es un viaje. Al único lugar donde puedo llevarte es hacia nuestros recuerdos. Vídeos y fotos que quizás no tengas o no hayas visto, algunas sí y otras no las recuerdes. Cierra los ojos, apriétame la mano y vamos hacia el aeropuerto que esto despega.</p>
+
+                <p style="margin-top: 20px;">Como siempre he dicho de ti: haces que cada lugar sea el mejor. No importa dónde ni cuándo sino con quién.</p>
+
+                <p style="margin-top: 20px;">Feliz cumpleaños 💜</p>
+            </div>
+
+            <button class="btn" onclick="showVideoPlayer()" style="width: 100%; margin-top: 30px;">Continuar →</button>
+        </div>
+
+        <!-- PANTALLA VÍDEO CARRUSEL - PARTE 2: ENLACE A VIMEO -->
+        <div id="videoPlayerScreen" class="content-screen hidden">
+            <div style="text-align: center; padding: 40px 20px;">
+                <h2 style="color: #8b45c0; margin-bottom: 30px;">Viaje hacia nuestros recuerdos 💜✈️</h2>
+                
+                <div style="background: #f5f0ff; padding: 30px; border-radius: 10px; margin-bottom: 40px;">
+                    <p style="color: #666; font-size: 16px; line-height: 1.8;">
+                        Haz clic en el botón de abajo para ver el vídeo. Se abrirá en una nueva ventana. 
+                    </p>
+                    <p style="color: #999; font-size: 14px; margin-top: 15px; font-style: italic;">
+                        Cuando termines de verlo, vuelve aquí y continúa.
+                    </p>
+                </div>
+
+                <button class="btn" onclick="openVimeoVideo()" style="width: 100%; max-width: 300px; padding: 16px; font-size: 18px; margin-bottom: 30px;">
+                    ▶️ Ver Vídeo en Vimeo
+                </button>
+
+                <div style="border-top: 2px solid #e0e0e0; padding-top: 30px;">
+                    <p style="color: #999; font-size: 14px; margin-bottom: 20px;">
+                        ¿Ya has visto el vídeo?
+                    </p>
+                    
+                    <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                        <button class="btn" onclick="openVimeoVideo()" style="flex: 1; min-width: 150px;">🔁 Ver de Nuevo</button>
+                        <button class="btn" onclick="exitFullscreenVideo()" style="flex: 1; min-width: 150px;">Continuar →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANTALLA CIERRE EMOCIONAL (post vídeo, pre pregunta final) -->
+        <div id="textFinalScreen" class="content-screen hidden">
+            <div style="line-height: 2; font-size: 16px; color: #333; margin-bottom: 30px;">
+                <p>Si tuviera que explicar que nos puede definir como conjunto, a ti y a mí, es la intensidad con la que vivimos cualquier vinculo. Como escalamos y buscamos algo mejor, hasta encontrar algo mucho mejor: como quién cree que siempre existe algo pendiente que lo mejore. Nos pasaba con los planes, los viajes, el día de nuestro cumpleaños o cualquier experiencia que hiciera sentir bien al otro.</p>
+
+                <p style="margin-top: 20px;">Uno de los máximos exponentes de todo esto, es el siguiente regalo. Una tradición envuelta en el deseo de compartirlo juntos.</p>
+
+                <p style="margin-top: 20px;">Espero y deseo que hayas tenido un fin de semana y día de cumpleaños maravilloso. Me siento feliz y orgulloso por estar a tu lado, de quedarme cerquita de ti lo máximo que puedo y el que nos permiten las circunstancias. Te echo mucho de menos Mon. Mucho, mucho, mucho, mucho…</p>
+
+                <p style="margin-top: 20px;">Sigue cuidándote así. Haciendo ti un lugar sano, coherente, increíblemente acogedor y cada año más espectacular por dentro y por fuera.</p>
+
+                <p style="margin-top: 20px;">Te quiero mucho insoportable mil 💜</p>
+            </div>
+
+            <button class="btn" onclick="startFinalQuestion()" style="width: 100%;">Siguiente →</button>
+        </div>
+
+        <!-- PANTALLA PREGUNTA FINAL (Antes del código) -->
+        <div id="finalQuestionScreen" class="content-screen hidden">
+            <h2 id="finalQuestionNumber">Pregunta Final</h2>
+            
+            <div class="question-container">
+                <div class="question-text" id="finalQuestionText"></div>
+                <div class="attempt-counter">
+                    <span id="finalAttemptText">Intentos restantes: 3</span>
+                </div>
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="finalAnswerInput" 
+                        placeholder="Tu respuesta..."
+                        onkeypress="if(event.key==='Enter') submitFinalAnswer()"
+                        autofocus
+                    >
+                </div>
+                <div id="finalFeedback"></div>
+                
+                <!-- PISTAS PREGUNTA FINAL -->
+                <div id="finalHintsContainer" class="hints-container hidden">
+                    <p>Te doy una pista. Elige la opción correcta:</p>
+                    <div class="hint-options" id="finalHintOptions"></div>
+                </div>
+
+                <button class="btn" onclick="submitFinalAnswer()" style="width: 100%; margin-top: 15px;">Responder</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA RESUMEN DE RESPUESTAS (SOLO PARA GABRIEL - NUNCA SE MUESTRA) -->
+        <div id="summaryScreen" class="content-screen hidden" style="display: none; text-align: center;">
+            <h2 style="color: #8b45c0; margin-bottom: 30px;">📋 Tu Recorrido</h2>
+            
+            <div id="summaryContent" style="background: #f9f7f4; padding: 25px; border-radius: 15px; text-align: left; margin-bottom: 30px; max-height: 400px; overflow-y: auto;">
+                <!-- Las respuestas se cargarán aquí -->
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                <button class="btn" onclick="copiarRespuestas()" style="flex: 1; background: #666;">📋 Copiar respuestas</button>
+                <button class="btn" onclick="proceedToFinal()" style="flex: 1;">Ver el Código 💜 →</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA FINAL (Código del candado) -->
+        <div id="finalScreen" class="content-screen hidden" style="text-align: center; padding: 40px 20px;">
+            <h1 style="color: #8b45c0; margin-bottom: 30px; font-size: 28px;">🎁 Tu segundo regalo 🎁</h1>
+
+            <div style="line-height: 1.8; font-size: 16px; color: #333; margin-bottom: 40px;">
+                <p>No perdamos la tradición de estar cerca bajo cualquier circunstancia. Nuestro lugar y tradición hoy no podía faltar. Haz hecho que los cumpleaños se vivan así… aunque hora mismo no estamos en la misma habitación o sala, estoy muy cerquita.</p>
+
+                <p style="margin-top: 15px;">Tienes todo lo necesario en la cajita, ábrela, prepara todo, cierra los ojos y pide un deseo.</p>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #8b45c0 0%, #a855d8 100%); color: white; padding: 30px 20px; border-radius: 15px; margin-bottom: 30px;">
+                <p style="color: white; font-size: 13px; margin-bottom: 12px;">Tu código para el candado:</p>
+                <p style="font-size: 36px; font-weight: bold; letter-spacing: 6px;">0-4-0-5</p>
+                <p style="color: white; font-size: 12px; margin-top: 12px; font-style: italic;">Ahora abre la caja física...</p>
+            </div>
+
+            <p style="color: #8b45c0; font-size: 20px; font-weight: bold;">Feliz cumpleaños Mon 💜</p>
+        </div>
+    </div>
+
+    <script>
+        // ===== CONFIGURACIÓN =====
+        const CORRECT_PASSWORD = "insoportable";
+        const UNLOCK_CODE = "04051981";
+
+        // Mensajes de acierto por pregunta
+        const successMessages = [
+            "Te acuerdas.. esa es mi Mon!!",
+            "Mon siempre, bien dicho.",
+            "Qué insoportable eres 💜",
+            "Sabía que lo dirías. Eres Mon💜",
+            "N7s es correcto",
+            "Ves como eres una insoportable muy poco soportable?",
+            "Sin duda alguna, eres tú",
+            "Eres ella: Mon 💜",
+            "Exacto, nuestros regalos eran viajes, viajar juntos 💜"
+        ];
+
+        // Respuestas oficiales para mostrar como confirmación
+        const officialAnswers = [
+            "mosquito arrocero",
+            "tarta de chocolate y plátano del Cosmo",
+            "Mónica de Friends",
+            "Joker en VSO",
+            "N7s",
+            "París",
+            "Uno de nuestros viajes especiales",
+            "Uno de nuestros viajes especiales",
+            "viajar juntos",
+            "Flan de vainilla y Suisse Dubái del Magma Bakery"
+        ];
+
+        // Mensajes de fallo aleatorios
+        const failMessages = [
+            "Solo la verdadera Mon lo sabría.",
+            "Piénsalo un poco más.",
+            "Incorrecto, Mon sabría de qué hablamos.",
+            "Pensaba que la sabías, lo intentas otra vez?"
+        ];
+
+        function getRandomFailMessage() {
+            return failMessages[Math.floor(Math.random() * failMessages.length)];
+        }
+
+        function showAdorno(text) {
+            document.getElementById("adornoText").textContent = "";
+            document.getElementById("adornoText").innerHTML = text;
+            document.getElementById("adornoScreen").classList.remove("hidden");
+        }
+
+        function proceedFromAdorno() {
+            document.getElementById("adornoScreen").classList.add("hidden");
+            nextQuestion();
+        }
+
+        // ===== FUNCIONES PARA PREGUNTA BONUS =====
+        function showBonusQuestion() {
+            // Resetear variables
+            bonusAttempts = 3;
+            bonusShowingHints = false;
+            bonusHintAttempts = 0;
+            
+            document.getElementById("bonusQuestionScreen").classList.remove("hidden");
+            document.getElementById("bonusQuestionNumber").textContent = "⭐ Pregunta Bonus";
+            document.getElementById("bonusQuestionText").textContent = bonusQuestion.question;
+            document.getElementById("bonusAnswerInput").value = "";
+            document.getElementById("bonusAnswerInput").disabled = false;
+            document.getElementById("bonusAnswerInput").focus();
+            document.getElementById("bonusAttemptText").textContent = `Intentos restantes: ${bonusAttempts}`;
+            document.getElementById("bonusFeedback").innerHTML = "";
+            document.getElementById("bonusHintsContainer").classList.add("hidden");
+            document.getElementById("bonusSkipBtn").style.display = "none";
+            document.getElementById("bonusSubmitBtn").style.display = "block";
+        }
+
+        function submitBonusAnswer() {
+            const input = document.getElementById("bonusAnswerInput").value.trim();
+            
+            if (!input) {
+                document.getElementById("bonusFeedback").innerHTML = "<div class='feedback error'>Por favor, escribe una respuesta.</div>";
+                return;
+            }
+            
+            const normalizedInput = normalizeAnswer(input);
+            const q = bonusQuestion;
+            
+            // Validación
+            let isCorrect = false;
+            if (q.validAnswers.some(ans => normalizeAnswer(ans) === normalizedInput)) {
+                isCorrect = true;
+            }
+            
+            if (isCorrect) {
+                bonusAnswered = true;
+                document.getElementById("bonusAnswerInput").disabled = true;
+                document.getElementById("bonusFeedback").innerHTML = "<div class='feedback success'>✅ ¡Correcto! Excelente pregunta bonus 💜</div>";
+                
+                setTimeout(() => {
+                    document.getElementById("bonusQuestionScreen").classList.add("hidden");
+                    nextQuestion();
+                }, 2000);
+            } else {
+                bonusAttempts--;
+                document.getElementById("bonusAttemptText").textContent = `Intentos restantes: ${bonusAttempts}`;
+                
+                if (bonusAttempts > 0) {
+                    document.getElementById("bonusFeedback").innerHTML = `<div class='feedback error'>❌ Esa no es. Intentos restantes: ${bonusAttempts}</div>`;
+                } else {
+                    // Mostrar pistas
+                    showBonusHints();
+                }
+            }
+        }
+
+        function showBonusHints() {
+            bonusShowingHints = true;
+            document.getElementById("bonusAnswerInput").disabled = true;
+            document.getElementById("bonusSubmitBtn").style.display = "none";
+            document.getElementById("bonusHintsContainer").classList.remove("hidden");
+            document.getElementById("bonusSkipBtn").style.display = "block";
+            
+            // Crear botones de pistas
+            let hintsHTML = "";
+            bonusQuestion.hintOptions.forEach((hint, index) => {
+                hintsHTML += `<div class="hint-option" onclick="selectBonusHint(${index})">${hint}</div>`;
+            });
+            
+            document.getElementById("bonusHintOptions").innerHTML = hintsHTML;
+        }
+
+        function selectBonusHint(index) {
+            const isCorrect = (index === bonusQuestion.correctHintIndex);
+            
+            if (isCorrect) {
+                bonusAnswered = true;
+                document.querySelectorAll("#bonusHintOptions .hint-option")[index].classList.add("correct");
+                document.getElementById("bonusFeedback").innerHTML = "<div class='feedback success'>✅ ¡Correcto! Excelente pregunta bonus 💜</div>";
+                
+                setTimeout(() => {
+                    document.getElementById("bonusQuestionScreen").classList.add("hidden");
+                    nextQuestion();
+                }, 2000);
+            } else {
+                bonusHintAttempts++;
+                if (bonusHintAttempts < 2) {
+                    document.getElementById("bonusFeedback").innerHTML = "<div class='feedback error'>❌ Esa no es. Intenta de nuevo.</div>";
+                } else {
+                    skipBonusQuestion();
+                }
+            }
+        }
+
+        function skipBonusQuestion() {
+            if (isTransitioning) return;
+            isTransitioning = true;
+            
+            document.getElementById("bonusQuestionScreen").classList.add("hidden");
+            
+            setTimeout(() => {
+                isTransitioning = false;
+            }, 500);
+            
+            nextQuestion();
+        }
+
+        // ===== DATOS DE LAS 7 PREGUNTAS =====
+        const questions = [
+            // P1
+            {
+                question: "Si tuvieras que evitar que alguien viaje a algún país del sudeste asiático, ¿Qué tipo de mosquito específico desplegarías 'hipotéticamente' sobre la región para meterle el miedo en el cuerpo?",
+                type: "closed",
+                validAnswers: ["mosquitos arroceros", "arroceros", "mosquito arrocero"],
+                hintOptions: [
+                    "mosquito común",
+                    "mosquito arrocero",
+                    "mosquito tigre"
+                ],
+                correctHintIndex: 1
+            },
+            // P2
+            {
+                question: "Si tuviéramos que sentarnos en un primer lugar para planificar un viaje, ¿en dónde nos hubiéramos reunido y qué hubiéramos comido?",
+                type: "closed",
+                validAnswers: ["tarta vegana de chocolate y platano del cosmo", "tarta chocolate platano cosmo", "tarta cosmo", "tarta chocolate platano", "tarta de chocolate y platano", "tarta chocolate", "tarta"],
+                hintOptions: [
+                    "Tarta vegana de chocolate y plátano del Cosmo",
+                    "Croasan de chocolate de la Fornier",
+                    "Croasan vegano del CroiSants"
+                ],
+                correctHintIndex: 0
+            },
+            // P3
+            {
+                question: "Si tuvieras que elegir una serie, ¿Cuál seríamos? ¿Qué personaje serías tú?",
+                type: "closed",
+                validAnswers: ["friends monica", "friends monicas", "monica", "monica de friends"],
+                hintOptions: [
+                    "Friends, Rachel",
+                    "Friends, Phoebe",
+                    "Friends, Monica"
+                ],
+                correctHintIndex: 2
+            },
+            // P4
+            {
+                question: "Si eligiéramos ver una película por primera vez en el cine, ¿cuál sería?",
+                type: "closed",
+                validAnswers: ["joker vso", "joker en vso", "joker"],
+                hintOptions: [
+                    "Avengers",
+                    "Joker en VSO",
+                    "El Padrino II"
+                ],
+                correctHintIndex: 1
+            },
+            // P5 (Tatuaje - Nueva)
+            {
+                question: "Si fuéramos un tatuaje, cuál seríamos?",
+                type: "closed",
+                validAnswers: ["n7s"],
+                hintOptions: [
+                    "no te soporto",
+                    "n7s",
+                    "insoportable"
+                ],
+                correctHintIndex: 1
+            },
+            // P6 (Destino maldito - París)
+            {
+                question: "Si tuvieras que vetar algún destino porque estaba maldito?",
+                type: "special_paris",
+                validAnswers: ["paris"],
+                followupQuestion: "¿crees que volveríamos a planificar París alguna vez?",
+                hintOptions: [
+                    "Madrid",
+                    "París",
+                    "Madeira"
+                ],
+                correctHintIndex: 1
+            },
+            // P7 (Abierta - Viaje feliz)
+            {
+                question: "¿Si elegirías un viaje que hayamos vivido que te haya hecho sentir realmente feliz?",
+                type: "open",
+                validAnswers: [
+                    "roma",
+                    "ibiza",
+                    "formentera",
+                    "napoles",
+                    "amalfi",
+                    "sorrento",
+                    "atenas",
+                    "venecia",
+                    "croacia",
+                    "dubrovnik",
+                    "brac",
+                    "zadar",
+                    "split",
+                    "marrakech",
+                    "lisboa",
+                    "filipinas",
+                    "milano",
+                    "milan",
+                    "oporto"
+                ],
+                hintOptions: [
+                    "Amalfi",
+                    "Venecia",
+                    "Roma",
+                    "Croacia",
+                    "Filipinas"
+                ],
+                correctHintIndex: -1, // Todos válidos
+                adornos: {
+                    "roma": "A mí también, Roma me hizo tremendamente feliz porque pudiste cumplir uno de tus sueños. Cuánto puede cambiar el destino si vas con tu persona favorita.",
+                    "ibiza": "A mí también, Ibiza y Formentera... elegir escaparnos al mediterráneo con aforo limitado en medio de la pandemia. Cuánto puede cambiar el destino si vas con tu persona favorita.",
+                    "formentera": "A mí también, Ibiza y Formentera... elegir escaparnos al mediterráneo con aforo limitado en medio de la pandemia. Cuánto puede cambiar el destino si vas con tu persona favorita.",
+                    "napoles": "A mí también, Nápoles y Amalfi... empezar a disfrutar de barquitos. Te disfrute como si fueras un paraíso… cuanto puede cambiar el destino si vas con tu persona favorita.",
+                    "amalfi": "A mí también, Nápoles y Amalfi... empezar a disfrutar de barquitos. Te disfrute como si fueras un paraíso… cuanto puede cambiar el destino si vas con tu persona favorita.",
+                    "sorrento": "A mí también, Sorrento... Cuánto puede cambiar el destino si vas con tu persona favorita.",
+                    "atenas": "A mí también, Atenas... me hizo feliz porque si en algún momento de mi vida volvía sabía que tenía que ser contigo. Cuánto puede cambiar el destino si vas con tu persona favorita.",
+                    "venecia": "A mí también, Venecia y su decorado. Un viaje precioso con frío y muchos canales. Cuánto puede cambiar el destino si vas con tu persona favorita.",
+                    "croacia": "A mí también, Croacia. Dubrovnik, Brac, Zadar y Split... todo al completo, todo. Cuánto puede cambiar el destino si vas con tu persona favorita.",
+                    "dubrovnik": "A mí también, Croacia... Cuánto puede cambiar el destino si vas con tu persona favorita.",
+                    "brac": "A mí también, Brac... Un momento que será inmortal a tu lado. Cuánto puede cambiar el destino si vas con tu persona favorita.",
+                    "zadar": "A mí también, Zadar... Cuánto puede cambiar el destino si vas con tu persona favorita.",
+                    "split": "A mí también, Split... Cuánto puede cambiar el destino si vas con tu persona favorita.",
+                    "marrakech": "A mí también, Marrakech... mis nervios mientras caminábamos por el gran bazar, el masaje a cuatro manos y el oasis que te llevé para alejarnos del ruido. Cuánto puede cambiar el destino si vas con tu persona favorita.",
+                    "lisboa": "A mí también, Lisboa y su aroma. Una sorpresa increíble… Cuánto puede cambiar el destino si vas con tu persona favorita.",
+                    "filipinas": "A mí también, Filipinas... el viaje de mi vida. Cuánto puede cambiar el destino si vas con tu persona favorita.",
+                    "milano": "A mí también, Milán... disfrutar del Duomo según amanecía. Como cambia una ciudad cuando la disfrutas con quien deseas vivirla.",
+                    "milan": "A mí también, Milán... disfrutar del Duomo según amanecía. Como cambia una ciudad cuando la disfrutas con quien deseas vivirla.",
+                    "oporto": "A mí también, Oporto... una sorpresa extraordinaria. Cuánto puede cambiar el destino si vas con tu persona favorita."
+                }
+            },
+            // P8 (Abierta - Viaje repetir)
+            {
+                question: "¿Si pudieras repetir uno de todos los viajes que hicimos, cuál sería?",
+                type: "open",
+                validAnswers: [
+                    "roma",
+                    "ibiza",
+                    "formentera",
+                    "napoles",
+                    "amalfi",
+                    "sorrento",
+                    "atenas",
+                    "venecia",
+                    "croacia",
+                    "dubrovnik",
+                    "brac",
+                    "zadar",
+                    "split",
+                    "mallorca",
+                    "marrakech",
+                    "lisboa",
+                    "filipinas",
+                    "milano",
+                    "milan",
+                    "lago di como",
+                    "oporto"
+                ],
+                hintOptions: [
+                    "Amalfi",
+                    "Venecia",
+                    "Roma",
+                    "Croacia",
+                    "Filipinas"
+                ],
+                correctHintIndex: -1, // Todos válidos
+                adornos: {
+                    "roma": "Roma, para volver a ver la Fontana Di Trevi a través de tus ojos. Como cambia la historia según con quien elijas caminarla.",
+                    "ibiza": "Ibiza y Formentera, elegir escaparnos al mediterráneo con aforo limitado en medio de la pandemia. Como cambia la historia según con quien elijas caminarla.",
+                    "formentera": "Ibiza y Formentera, elegir escaparnos al mediterráneo con aforo limitado en medio de la pandemia. Como cambia la historia según con quien elijas caminarla.",
+                    "napoles": "Nápoles y Amalfi... descubrir Sorrento, navegar en barquitos, disfrutar de los días a tu lado fue mágico. Como cambia la historia según con quien elijas caminarla.",
+                    "amalfi": "Nápoles y Amalfi... descubrir Sorrento, navegar en barquitos, disfrutar de los días a tu lado fue mágico. Como cambia la historia según con quien elijas caminarla.",
+                    "sorrento": "Sorrento... descubrir sus encantos, navegar en barquitos, disfrutar de los días a tu lado fue mágico. Como cambia la historia según con quien elijas caminarla.",
+                    "atenas": "Atenas, aunque ya lo había visto unas cuantas veces, volver después de todo, tu cara al ver Acrópolis valió tanto la pena. Solo podía ser a tu lado.",
+                    "venecia": "Venecia y su decorado. Un viaje precioso con frío y muchos canales. Como cambia la historia según con quien elijas caminarla.",
+                    "croacia": "Croacia al completo, todo. Un momento que será inmortal a tu lado es Brac y tanto el amanecer como su atardecer.",
+                    "dubrovnik": "Croacia... Dubrovnik. Como cambia la historia según con quien elijas caminarla.",
+                    "brac": "Brac... Un momento que será inmortal a tu lado, tanto el amanecer como su atardecer.",
+                    "zadar": "Zadar... Como cambia la historia según con quien elijas caminarla.",
+                    "split": "Split... Como cambia la historia según con quien elijas caminarla.",
+                    "mallorca": "Mallorca, un cumpleaños tan inesperado como triste. Como cambia la historia según con quien elijas caminarla.",
+                    "marrakech": "Marrakech y mis nervios mientras caminábamos por el gran bazar, el masaje a cuatro manos y el oasis que te llevé para alejarnos del ruido.",
+                    "lisboa": "Lisboa y su aroma. Una sorpresa increíble.",
+                    "filipinas": "Filipinas... el viaje de mi vida y contigo. Sea como sea, nos queda Bali.",
+                    "milano": "Milán, disfrutar del Duomo según amanecía. Lago di Como, restaurantes veganos… como cambia una ciudad cuando la disfrutas con quien deseas vivirla.",
+                    "milan": "Milán, disfrutar del Duomo según amanecía. Lago di Como, restaurantes veganos… como cambia una ciudad cuando la disfrutas con quien deseas vivirla.",
+                    "lago di como": "Lago di Como, restaurantes veganos… como cambia una ciudad cuando la disfrutas con quien deseas vivirla.",
+                    "oporto": "Oporto una sorpresa extraordinaria. Como cambia la historia según con quien elijas caminarla."
+                }
+            },
+            // P9 (Cerrada - Regalo favorito)
+            {
+                question: "¿Cuál era nuestro regalo favorito en nuestro cumpleaños?",
+                type: "closed",
+                validAnswers: ["viajar", "viajar juntos", "conocer mundo", "regalarnos experiencias"],
+                hintOptions: [
+                    "Viajar",
+                    "Viajar",
+                    "Viajar"
+                ],
+                correctHintIndex: 0
+            }
+        ];
+
+        // PREGUNTA EXTRA (si <100%)
+        const extraQuestion = {
+            question: "Si hay algo de lo que aprendiste o se te quedó de mi en cada viaje, ¿que me dirías que sería?",
+            type: "closed",
+            validAnswers: ["sacar fotos", "editar videos", "subir fotos un dia mas tarde"],
+            hintOptions: [
+                "Sacar fotos",
+                "Editar vídeos",
+                "Subir fotos un día más tarde"
+            ],
+            correctHintIndex: 0
+        };
+
+        // PREGUNTA 10 (Postre - La última pregunta)
+        const bonusQuestion = {
+            question: "¿Sabrías decirme qué personaje de la serie nació justo hoy, día 5 de mayo de 1969, cumpliendo 57 años?",
+            type: "closed",
+            validAnswers: ["rachel"],
+            hintOptions: [
+                "Ross",
+                "Rachel",
+                "Monica"
+            ],
+            correctHintIndex: 1
+        };
+
+        const question10 = {
+            question: "Si tuvieras que soplar las velas en algún postre, ¿en cuál te gustaría y de qué lugar?",
+            type: "closed",
+            validAnswers: ["flan de vainilla y suisse dubai del magma bakery", "flan vainilla suisse dubai magma bakery"],
+            hintOptions: [
+                "Danish de manzana y Suisse Dubái del Magma Bakery",
+                "Danish de manzana y Flan de vainilla del Magma Bakery",
+                "Flan de vainilla y Suisse Dubái del Magma Bakery"
+            ],
+            correctHintIndex: 2 // Solo C es correcta
+        };
+
+        // ===== VARIABLES DE ESTADO =====
+        let currentQuestion = 0;
+        let attempts = 3;
+        let showingHints = false;
+        let hintAttempts = 0;
+        const MAX_HINT_ATTEMPTS = 2;
+
+        let correctAnswers = 0;
+        let totalQuestions = 9;
+        let parisAnsweredCorrectly = false;
+
+        let extraAttempts = 3;
+        let extraShowingHints = false;
+        let extraHintAttempts = 0;
+
+        let finalAttempts = 3;
+        let finalShowingHints = false;
+        let finalHintAttempts = 0;
+
+        let bonusAttempts = 3;
+        let bonusShowingHints = false;
+        let bonusHintAttempts = 0;
+        let bonusAnswered = false;
+
+        // Array para guardar respuestas
+        let userAnswers = [];
+        let answeredQuestions = {};
+
+        // ===== FUNCIONES PRINCIPALES =====
+        function normalizeAnswer(answer) {
+            return answer
+                .toLowerCase()
+                .trim()
+                // Remover acentos usando normalize
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                // Remover artículos
+                .replace(/^(el|la|los|las|un|una|unos|unas|si|si tu|si tuv|sigu)\s+/g, "")
+                // Remover puntuación
+                .replace(/[^a-z0-9\s]/g, "")
+                // Limpiar espacios extras
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function checkPassword() {
+            const password = document.getElementById("passwordInput").value;
+            if (password === CORRECT_PASSWORD) {
+                document.getElementById("loginScreen").classList.add("hidden");
+                document.getElementById("gameExplanationScreen").classList.remove("hidden");
+            } else {
+                document.getElementById("errorMsg").classList.remove("hidden");
+                document.getElementById("errorMsg").textContent = "Contraseña incorrecta";
+            }
+        }
+
+        function startQuestions() {
+            document.getElementById("gameExplanationScreen").classList.add("hidden");
+            currentQuestion = 0;
+            correctAnswers = 0;
+            goToQuestion(0);
+        }
+
+        function goToQuestion(index) {
+            currentQuestion = index;
+            attempts = 3;
+            showingHints = false;
+            hintAttempts = 0;
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById("questionNumber").textContent = `Pregunta ${currentQuestion + 1}/${totalQuestions}`;
+            document.getElementById("questionText").textContent = q.question;
+            document.getElementById("answerInput").value = "";
+            document.getElementById("answerInput").disabled = false;
+            document.getElementById("answerInput").focus();
+            document.getElementById("feedback").innerHTML = "";
+            document.getElementById("officialAnswerContainer").classList.add("hidden");
+            document.getElementById("hintsContainer").classList.add("hidden");
+            document.getElementById("attemptText").textContent = `Intentos restantes: ${attempts}`;
+            document.getElementById("submitBtn").style.display = "block";
+            document.getElementById("nextBtn").style.display = "none";
+            document.getElementById("questionScreen").classList.remove("hidden");
+        }
+
+        function submitAnswer() {
+            const input = document.getElementById("answerInput").value;
+            const q = questions[currentQuestion];
+
+            if (!input.trim()) {
+                document.getElementById("feedback").innerHTML = "<div class='feedback error'>Por favor, escribe una respuesta.</div>";
+                return;
+            }
+
+            const normalizedInput = normalizeAnswer(input);
+            
+            // Validación diferenciada según el tipo de pregunta
+            let isCorrect = false;
+            
+            // P2 (Cosmo): Requiere AMBOS núcleos
+            if (currentQuestion === 1) {
+                const tieneNucleo1 = normalizedInput.includes("tarta") || 
+                                   normalizedInput.includes("chocolate") || 
+                                   normalizedInput.includes("platano");
+                const tieneNucleo2 = normalizedInput.includes("cosmo");
+                isCorrect = tieneNucleo1 && tieneNucleo2;
+            }
+            // P1 (Mosquito): Validación por raíz - debe contener "arroz" o "arrocer"
+            else if (currentQuestion === 0) {
+                const tieneRaiz = normalizedInput.includes("arroz") || normalizedInput.includes("arrocer");
+                isCorrect = tieneRaiz;
+            }
+            // P3 (Friends): Requiere AMBOS núcleos
+            else if (currentQuestion === 2) {
+                const tieneNucleo1 = normalizedInput.includes("monica");
+                const tieneNucleo2 = normalizedInput.includes("friends");
+                isCorrect = tieneNucleo1 && tieneNucleo2;
+            }
+            // P6 (París): Validación ESTRICTA - solo "paris"
+            else if (currentQuestion === 5 && q.type === "special_paris") {
+                isCorrect = q.validAnswers.some(ans => normalizeAnswer(ans) === normalizedInput);
+            }
+            // P7 y P8 (viajes): Validación ESTRICTA - debe ser un destino de la lista
+            else if ((currentQuestion === 6 || currentQuestion === 7) && q.type === "open") {
+                isCorrect = q.validAnswers.some(ans => normalizeAnswer(ans) === normalizedInput);
+            } 
+            // P9 (regalo): Debe contener "viaje" o "viajar"
+            else if (currentQuestion === 8) {
+                isCorrect = normalizedInput.includes("viaje") || normalizedInput.includes("viajar");
+            } 
+            // Otras preguntas: validación flexible por palabras clave
+            else {
+                isCorrect = q.validAnswers.some(ans => {
+                    const normalizedAns = normalizeAnswer(ans);
+                    
+                    if (normalizedAns === normalizedInput) {
+                        return true;
+                    }
+                    
+                    if (normalizedInput.includes(normalizedAns)) {
+                        return true;
+                    }
+                    
+                    if (normalizedAns.includes(normalizedInput)) {
+                        return true;
+                    }
+                    
+                    const ansWords = normalizedAns.split(" ").filter(w => w.length > 2);
+                    const inputWords = normalizedInput.split(" ").filter(w => w.length > 2);
+                    
+                    const commonWords = ansWords.filter(word => inputWords.includes(word));
+                    
+                    if (commonWords.length > 0) {
+                        return true;
+                    }
+                    
+                    return false;
+                });
+            }
+
+            if (isCorrect) {
+                // RESPUESTA CORRECTA
+                correctAnswers++;
+                parisAnsweredCorrectly = (currentQuestion === 5);
+                
+                // Guardar respuesta
+                answeredQuestions[currentQuestion] = input.trim();
+                
+                // Usar mensaje personalizado de acierto
+                const successMsg = successMessages[currentQuestion];
+                const officialAns = officialAnswers[currentQuestion];
+                
+                // Mostrar respuesta oficial primero
+                let message = `<div class='feedback success'>✅ ${officialAns}</div>`;
+                document.getElementById("feedback").innerHTML = message;
+                
+                // Agregar mensaje personalizado debajo, en texto más pequeño sin fondo
+                let personalMessage = `<div style="margin-top: 12px; font-size: 14px; color: #555; text-align: center; font-style: italic;">${successMsg}</div>`;
+                document.getElementById("feedback").innerHTML += personalMessage;
+                
+                // Deshabilitar input y botón responder
+                document.getElementById("answerInput").disabled = true;
+                document.getElementById("submitBtn").style.display = "none";
+                
+                // Si es pregunta abierta (P7 o P8), mostrar adorno
+                if (q.type === "open" && q.adornos) {
+                    const userResponse = input.trim().toLowerCase();
+                    const normalizedResponse = normalizeAnswer(userResponse);
+                    let adornoText = "";
+                    let foundAdorno = false;
+                    
+                    // Buscar coincidencia EXACTA en adornos - debe ser un destino válido
+                    for (let key in q.adornos) {
+                        if (normalizeAnswer(key) === normalizedResponse) {
+                            adornoText = q.adornos[key];
+                            foundAdorno = true;
+                            break;
+                        }
+                    }
+                    
+                    if (!foundAdorno) {
+                        // No encontró el destino - respuesta inválida
+                        attempts--;
+                        document.getElementById("attemptText").textContent = `Intentos restantes: ${attempts}`;
+
+                        if (attempts > 0) {
+                            document.getElementById("feedback").innerHTML = `<div class='feedback error'>❌ ${getRandomFailMessage()}</div>`;
+                        } else {
+                            // Para P7 y P8, mostrar pistas donde TODAS son válidas
+                            if (currentQuestion === 6 || currentQuestion === 7) {
+                                showHintsForInvalidDestination();
+                            } else {
+                                showHints();
+                            }
+                        }
+                        return; // Importante: salir sin contar como acierto
+                    }
+                    
+                    const successMsg = successMessages[currentQuestion];
+                    const officialAns = officialAnswers[currentQuestion];
+                    
+                    let message = `<div class='feedback success'>✅ ${officialAns}</div>`;
+                    document.getElementById("feedback").innerHTML = message;
+                    let personalMessage = `<div style="margin-top: 12px; font-size: 14px; color: #555; text-align: center; font-style: italic;">${successMsg}</div>`;
+                    document.getElementById("feedback").innerHTML += personalMessage;
+                    
+                    document.getElementById("answerInput").disabled = true;
+                    document.getElementById("submitBtn").style.display = "none";
+                    
+                    document.getElementById("questionScreen").classList.add("hidden");
+                    showAdorno(`<strong>✅ ${successMsg}</strong><br><br>${adornoText}`);
+                } else if (q.type === "special_paris") {
+                    // P6 (París) - mostrar follow-up
+                    document.getElementById("nextBtn").style.display = "block";
+                    document.getElementById("nextBtn").textContent = "Siguiente →";
+                } else {
+                    // P1-P5 (cerradas) - mostrar botón siguiente
+                    document.getElementById("nextBtn").style.display = "block";
+                    document.getElementById("nextBtn").textContent = "Siguiente →";
+                }
+            } else {
+                // RESPUESTA INCORRECTA
+                attempts--;
+                document.getElementById("attemptText").textContent = `Intentos restantes: ${attempts}`;
+
+                if (attempts > 0) {
+                    document.getElementById("feedback").innerHTML = `<div class='feedback error'>❌ ${getRandomFailMessage()}</div>`;
+                } else {
+                    // Se acabaron los intentos - mostrar pistas
+                    showHints();
+                }
+            }
+        }
+
+        function showHints() {
+            const q = questions[currentQuestion];
+            showingHints = true;
+            document.getElementById("hintsContainer").classList.remove("hidden");
+            document.getElementById("feedback").innerHTML = "";
+
+            const hintOptionsDiv = document.getElementById("hintOptions");
+            hintOptionsDiv.innerHTML = "";
+
+            q.hintOptions.forEach((option, index) => {
+                const btn = document.createElement("div");
+                btn.className = "hint-option";
+                btn.textContent = option;
+                btn.onclick = () => selectHint(index);
+                hintOptionsDiv.appendChild(btn);
+            });
+        }
+
+        function showHintsForInvalidDestination() {
+            // Para destinos inválidos, mostrar pistas predefinidas
+            const validHints = ["Amalfi", "Venecia", "Roma", "Croacia", "Filipinas"];
+            showingHints = true;
+            
+            // Deshabilitar input y botón
+            document.getElementById("answerInput").disabled = true;
+            document.getElementById("submitBtn").style.display = "none";
+            
+            // Mostrar contenedor de pistas
+            document.getElementById("hintsContainer").classList.remove("hidden");
+            document.getElementById("feedback").innerHTML = "";
+
+            const hintOptionsDiv = document.getElementById("hintOptions");
+            hintOptionsDiv.innerHTML = "";
+
+            validHints.forEach((option, index) => {
+                const btn = document.createElement("div");
+                btn.className = "hint-option";
+                btn.textContent = option;
+                btn.onclick = () => selectHintForInvalidDestination(option);
+                hintOptionsDiv.appendChild(btn);
+            });
+        }
+
+        function selectHintForInvalidDestination(destino) {
+            // Cuando selecciona una pista válida, avanzar a siguiente pregunta
+            correctAnswers++;
+            
+            // Colorear todos los botones como correctos
+            document.querySelectorAll("#hintOptions .hint-option").forEach(el => el.classList.add("correct"));
+            document.getElementById("feedback").innerHTML = "<div class='feedback success'>✅ ¡Correcto! Confirmado que eres tú. 💜</div>";
+
+            setTimeout(() => {
+                // Resetear estado antes de ir a siguiente pregunta
+                document.getElementById("hintsContainer").classList.add("hidden");
+                document.getElementById("answerInput").disabled = false;
+                document.getElementById("submitBtn").style.display = "block";
+                attempts = 3;
+                showingHints = false;
+                hintAttempts = 0;
+                
+                nextQuestion();
+            }, 1500);
+        }
+
+        function selectHint(index) {
+            const q = questions[currentQuestion];
+            
+            // Para P7 y P8 (correctHintIndex === -1), TODAS las pistas son válidas
+            let isCorrect;
+            if (q.correctHintIndex === -1) {
+                // P7 y P8: cualquier pista es correcta
+                isCorrect = true;
+            } else {
+                // Otras preguntas: validación normal por índice
+                isCorrect = (index === q.correctHintIndex);
+            }
+
+            if (isCorrect) {
+                correctAnswers++;
+                parisAnsweredCorrectly = (currentQuestion === 5);
+                document.querySelectorAll(".hint-option")[index].classList.add("correct");
+                document.getElementById("feedback").innerHTML = "<div class='feedback success'>✅ ¡Correcto! Confirmado que eres tú. 💜</div>";
+
+                setTimeout(() => {
+                    if (currentQuestion === 5) {
+                        // P6 solo muestra follow-up si acertó directamente (parisAnsweredCorrectly === true)
+                        if (parisAnsweredCorrectly) {
+                            document.getElementById("questionScreen").classList.add("hidden");
+                            showParisFollowup();
+                        } else {
+                            nextQuestion();
+                        }
+                    } else if (currentQuestion === 6 || currentQuestion === 7) {
+                        // P7 y P8: Mostrar adorno con el destino seleccionado
+                        const selectedOption = q.hintOptions[index];
+                        const destino = selectedOption.toLowerCase();
+                        
+                        // Buscar el adorno correspondiente
+                        let adornoText = "";
+                        for (let key in q.adornos) {
+                            if (normalizeAnswer(key) === normalizeAnswer(destino) || 
+                                normalizeAnswer(destino).includes(normalizeAnswer(key)) ||
+                                normalizeAnswer(key).includes(normalizeAnswer(destino))) {
+                                adornoText = q.adornos[key];
+                                break;
+                            }
+                        }
+                        
+                        const successMsg = successMessages[currentQuestion];
+                        document.getElementById("questionScreen").classList.add("hidden");
+                        showAdorno(`<strong>✅ ${successMsg}</strong><br><br>${adornoText}`);
+                    } else {
+                        nextQuestion();
+                    }
+                }, 1500);
+            } else {
+                hintAttempts++;
+                if (hintAttempts < MAX_HINT_ATTEMPTS) {
+                    document.getElementById("feedback").innerHTML = "<div class='feedback error'>❌ Esa no es. Intenta de nuevo.</div>";
+                } else {
+                    // Se acabaron las pistas - avanzar automáticamente
+                    document.getElementById("feedback").innerHTML = "<div class='feedback error'>Se acabaron las pistas. Continuamos...</div>";
+                    setTimeout(() => {
+                        if (currentQuestion === 5) {
+                            // P6: Si fallaste también las pistas, NO mostrar follow-up, ir a siguiente pregunta
+                            parisAnsweredCorrectly = false;
+                            nextQuestion();
+                        } else {
+                            nextQuestion();
+                        }
+                    }, 2000);
+                }
+            }
+        }
+
+        let isTransitioning = false; // Evitar múltiples clics rápidos
+        
+        function nextQuestionFromButton() {
+            // Protección contra clics rápidos/duplicados
+            if (isTransitioning) return;
+            isTransitioning = true;
+            
+            const q = questions[currentQuestion];
+            
+            if (currentQuestion === 2) {
+                // P3 (Mónica de Friends) - mostrar pregunta bonus
+                document.getElementById("questionScreen").classList.add("hidden");
+                showBonusQuestion();
+                isTransitioning = false;
+            } else if (q.type === "special_paris") {
+                // P6 (París) - mostrar follow-up
+                document.getElementById("questionScreen").classList.add("hidden");
+                showParisFollowup();
+                isTransitioning = false;
+            } else {
+                // Otras preguntas - ir a siguiente
+                setTimeout(() => {
+                    isTransitioning = false;
+                }, 500); // Esperar 500ms antes de permitir otro clic
+                nextQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < totalQuestions) {
+                goToQuestion(currentQuestion);
+            } else {
+                // Se acabaron las 9 preguntas regulares - mostrar porcentaje
+                showPercentageScreen();
+            }
+        }
+
+        function showParisFollowup() {
+            document.getElementById("parisFollowupScreen").classList.remove("hidden");
+            document.getElementById("parisFollowupText").textContent = questions[5].followupQuestion;
+            document.getElementById("parisFollowupInput").value = "";
+            document.getElementById("parisFollowupInput").focus();
+            document.getElementById("parisFollowupFeedback").innerHTML = "";
+        }
+
+        function submitParisFollowup() {
+            const input = document.getElementById("parisFollowupInput").value;
+
+            if (!input.trim()) {
+                document.getElementById("parisFollowupFeedback").innerHTML = "<div class='feedback error'>Por favor, escribe una respuesta.</div>";
+                return;
+            }
+
+            const normalizedInput = normalizeAnswer(input).toLowerCase();
+            const isSi = normalizedInput.includes("si");
+            const isNo = normalizedInput.includes("no");
+
+            let responseText = "";
+            if (isSi) {
+                responseText = "yo también lo pienso, lo volvería a planificar hasta materializarlo en cualquiera de todas las vidas que viva 💜";
+            } else if (isNo) {
+                responseText = "yo sí, lo volvería a planificar hasta materializarlo en cualquiera de todas las vidas que viva 💜";
+            } else {
+                // Cualquier otra respuesta la aceptamos
+                responseText = "lo volvería a planificar hasta materializarlo en cualquiera de todas las vidas que viva 💜";
+            }
+
+            // Ocultar input y botón contestar
+            document.getElementById("parisInputContainer").style.display = "none";
+
+            // Mostrar respuesta + botón siguiente
+            let html = `<div class='feedback success'>💜 ${responseText}</div>`;
+            html += `<button class='btn' onclick='proceedFromParisFollowup()' style='width: 100%; margin-top: 20px;'>Siguiente →</button>`;
+            document.getElementById("parisFollowupFeedback").innerHTML = html;
+        }
+
+        function proceedFromParisFollowup() {
+            document.getElementById("parisFollowupScreen").classList.add("hidden");
+            nextQuestion();
+        }
+
+        function showPercentageScreen() {
+            let percentage = (correctAnswers / totalQuestions) * 100;
+            // Limitar a máximo 100%
+            percentage = Math.min(percentage, 100);
+            
+            const percentageCircle = document.getElementById("percentageCircle");
+            const percentageMessage = document.getElementById("percentageMessage");
+            const percentageAction = document.getElementById("percentageAction");
+
+            document.getElementById("percentageValue").textContent = Math.round(percentage) + "%";
+
+            if (percentage === 100) {
+                percentageCircle.classList.add("full");
+                percentageCircle.classList.remove("partial");
+                percentageMessage.innerHTML = "<strong>¡100% de aciertos!</strong><br>Eres inconfundible. La Mon verdadera confirmada. 💜";
+                percentageAction.innerHTML = "<button class='btn' onclick='proceedAfterPercentage()' style='width: 100%'>Continuar →</button>";
+            } else {
+                percentageCircle.classList.remove("full");
+                percentageCircle.classList.add("partial");
+                percentageMessage.innerHTML = `<strong>${Math.round(percentage)}% de aciertos.</strong><br>Necesitas una pregunta más para confirmar que eres tú.`;
+                percentageAction.innerHTML = "<button class='btn' onclick='proceedAfterPercentage()' style='width: 100%'>Siguiente →</button>";
+            }
+
+            document.getElementById("questionScreen").classList.add("hidden");
+            document.getElementById("percentageScreen").classList.remove("hidden");
+        }
+
+        function proceedAfterPercentage() {
+            document.getElementById("percentageScreen").classList.add("hidden");
+            
+            // Calcular porcentaje limitado a máximo 100%
+            let percentage = (correctAnswers / totalQuestions) * 100;
+            percentage = Math.min(percentage, 100);
+            
+            // Comparar correctAnswers con totalQuestions directamente para evitar problemas de redondeo
+            if (correctAnswers >= totalQuestions) {
+                // Si es 100%: mostrar pantalla de éxito, luego remembers
+                document.getElementById("success100Screen").classList.remove("hidden");
+            } else {
+                // Si es <100%: mostrar aviso de pregunta extra
+                document.getElementById("extraQuestionWarningScreen").classList.remove("hidden");
+            }
+        }
+
+        function proceedFrom100Screen() {
+            document.getElementById("success100Screen").classList.add("hidden");
+            document.getElementById("remembersScreen").classList.remove("hidden");
+        }
+
+        function proceedFromRemembersScreen() {
+            document.getElementById("remembersScreen").classList.add("hidden");
+            // Ir directo al texto del vídeo (la pregunta extra ya se hizo si era necesaria)
+            showVideoText();
+        }
+
+        function showExtraQuestion() {
+            document.getElementById("extraQuestionWarningScreen").classList.add("hidden");
+            document.getElementById("extraQuestionText").textContent = extraQuestion.question;
+            document.getElementById("extraAnswerInput").value = "";
+            document.getElementById("extraAnswerInput").disabled = false;
+            document.getElementById("extraAnswerInput").focus();
+            document.getElementById("extraFeedback").innerHTML = "";
+            document.getElementById("extraHintsContainer").classList.add("hidden");
+            document.getElementById("extraAttemptText").textContent = `Intentos restantes: ${extraAttempts}`;
+            
+            extraAttempts = 3;
+            extraShowingHints = false;
+            extraHintAttempts = 0;
+            
+            document.getElementById("extraQuestionScreen").classList.remove("hidden");
+        }
+
+        function submitExtraAnswer() {
+            const input = document.getElementById("extraAnswerInput").value;
+
+            if (!input.trim()) {
+                document.getElementById("extraFeedback").innerHTML = "<div class='feedback error'>Por favor, escribe una respuesta.</div>";
+                return;
+            }
+
+            const normalizedInput = normalizeAnswer(input);
+            const isCorrect = extraQuestion.validAnswers.some(ans => normalizeAnswer(ans) === normalizedInput);
+
+            if (isCorrect) {
+                // Guardar respuesta extra
+                answeredQuestions['extra'] = input.trim();
+                
+                document.getElementById("extraFeedback").innerHTML = "<div class='feedback success'>✅ ¡Correcto! Confirmado que eres tú. 💜</div>";
+                setTimeout(() => {
+                    document.getElementById("extraQuestionWarningScreen").classList.add("hidden");
+                    document.getElementById("extraQuestionScreen").classList.add("hidden");
+                    document.getElementById("remembersScreen").classList.remove("hidden");
+                }, 1500);
+            } else {
+                extraAttempts--;
+                document.getElementById("extraAttemptText").textContent = `Intentos restantes: ${extraAttempts}`;
+
+                if (extraAttempts > 0) {
+                    document.getElementById("extraFeedback").innerHTML = "<div class='feedback error'>❌ Respuesta incorrecta. Intenta de nuevo.</div>";
+                } else {
+                    showExtraHints();
+                }
+            }
+        }
+
+        function showExtraHints() {
+            extraShowingHints = true;
+            document.getElementById("extraHintsContainer").classList.remove("hidden");
+            document.getElementById("extraFeedback").innerHTML = "";
+
+            const hintOptionsDiv = document.getElementById("extraHintOptions");
+            hintOptionsDiv.innerHTML = "";
+
+            extraQuestion.hintOptions.forEach((option, index) => {
+                const btn = document.createElement("div");
+                btn.className = "hint-option";
+                btn.textContent = option;
+                btn.onclick = () => selectExtraHint(index);
+                hintOptionsDiv.appendChild(btn);
+            });
+        }
+
+        function selectExtraHint(index) {
+            // Pregunta extra: cualquiera de las tres pistas es correcta
+            const isCorrect = true;
+
+            document.querySelectorAll("#extraHintOptions .hint-option")[index].classList.add("correct");
+            document.getElementById("extraFeedback").innerHTML = "<div class='feedback success'>✅ ¡Correcto! Confirmado que eres tú. 💜</div>";
+
+            setTimeout(() => {
+                document.getElementById("extraQuestionWarningScreen").classList.add("hidden");
+                document.getElementById("extraQuestionScreen").classList.add("hidden");
+                document.getElementById("remembersScreen").classList.remove("hidden");
+            }, 1500);
+        }
+
+        function showVideoText() {
+            document.getElementById("videoTextScreen").classList.remove("hidden");
+        }
+
+        function showVideoPlayer() {
+            document.getElementById("videoTextScreen").classList.add("hidden");
+            document.getElementById("videoPlayerScreen").classList.remove("hidden");
+        }
+
+        function openVimeoVideo() {
+            window.open("https://vimeo.com/1182357930?share=copy", "vimeo_video", "width=1280,height=720,resizable=yes,scrollbars=yes");
+        }
+
+        function exitFullscreenVideo() {
+            document.getElementById("videoPlayerScreen").classList.add("hidden");
+            document.getElementById("textFinalScreen").classList.remove("hidden");
+        }
+
+        function startFinalQuestion() {
+            document.getElementById("textFinalScreen").classList.add("hidden");
+            
+            // Mostrar pregunta 10 (postre)
+            const q = question10;
+            document.getElementById("finalQuestionText").textContent = q.question;
+            document.getElementById("finalAnswerInput").value = "";
+            document.getElementById("finalAnswerInput").disabled = false;
+            document.getElementById("finalAnswerInput").focus();
+            document.getElementById("finalFeedback").innerHTML = "";
+            document.getElementById("finalHintsContainer").classList.add("hidden");
+            document.getElementById("finalAttemptText").textContent = "Intentos restantes: 3";
+            
+            finalAttempts = 3;
+            finalShowingHints = false;
+            finalHintAttempts = 0;
+            
+            document.getElementById("finalQuestionScreen").classList.remove("hidden");
+        }
+
+        function submitFinalAnswer() {
+            const input = document.getElementById("finalAnswerInput").value;
+            
+            if (!input.trim()) {
+                document.getElementById("finalFeedback").innerHTML = "<div class='feedback error'>Por favor, escribe una respuesta.</div>";
+                return;
+            }
+
+            const normalizedInput = normalizeAnswer(input);
+            const q = question10;
+            
+            // Validación especial para P10 (postre): requiere TRES núcleos obligatorios
+            // Núcleo 1: flan de vainilla
+            // Núcleo 2: Suisse Dubái
+            // Núcleo 3: magma Bakery
+            const tieneFlan = normalizedInput.includes("flan") && normalizedInput.includes("vainilla");
+            const tienesuisse = normalizedInput.includes("suisse") && normalizedInput.includes("dubai");
+            const tieneMagma = normalizedInput.includes("magma") && normalizedInput.includes("bakery");
+            
+            const isCorrect = tieneFlan && tienesuisse && tieneMagma;
+
+            if (isCorrect) {
+                // Guardar respuesta final
+                answeredQuestions['final'] = input.trim();
+                
+                // P10 (postre) - ir DIRECTAMENTE al código sin mostrar resumen
+                document.getElementById("finalAnswerInput").disabled = true;
+                document.getElementById("finalFeedback").innerHTML = "<div class='feedback success'>✅ Perfecto, ese es nuestro lugar especial para soplar las velas 💜</div>";
+
+                setTimeout(() => {
+                    // Guardar resumen en localStorage para Gabriel
+                    guardarResumenParaGabriel();
+                    // Ir directamente a la pantalla final
+                    document.getElementById("finalQuestionScreen").classList.add("hidden");
+                    document.getElementById("finalScreen").classList.remove("hidden");
+                }, 2000);
+            } else {
+                finalAttempts--;
+                document.getElementById("finalAttemptText").textContent = `Intentos restantes: ${finalAttempts}`;
+
+                if (finalAttempts > 0) {
+                    document.getElementById("finalFeedback").innerHTML = `<div class='feedback error'>❌ ${getRandomFailMessage()}</div>`;
+                } else {
+                    showFinalHints();
+                }
+            }
+        }
+
+        function showFinalHints() {
+            const q = question10;
+            finalShowingHints = true;
+            document.getElementById("finalHintsContainer").classList.remove("hidden");
+            document.getElementById("finalFeedback").innerHTML = "";
+
+            const hintOptionsDiv = document.getElementById("finalHintOptions");
+            hintOptionsDiv.innerHTML = "";
+
+            q.hintOptions.forEach((option, index) => {
+                const btn = document.createElement("div");
+                btn.className = "hint-option";
+                btn.textContent = option;
+                btn.onclick = () => selectFinalHint(index);
+                hintOptionsDiv.appendChild(btn);
+            });
+        }
+
+        function selectFinalHint(index) {
+            // P10 (postre): Solo la opción C (índice 2) es correcta
+            const isCorrect = (index === 2);
+
+            if (isCorrect) {
+                document.querySelectorAll("#finalHintOptions .hint-option")[index].classList.add("correct");
+                document.getElementById("finalFeedback").innerHTML = "<div class='feedback success'>✅ Perfecto, ese es nuestro lugar especial para soplar las velas 💜</div>";
+
+                setTimeout(() => {
+                    document.getElementById("finalQuestionScreen").classList.add("hidden");
+                    document.getElementById("finalScreen").classList.remove("hidden");
+                }, 2000);
+            } else {
+                finalHintAttempts++;
+                if (finalHintAttempts < 2) {
+                    document.getElementById("finalFeedback").innerHTML = "<div class='feedback error'>❌ Esa no es. Intenta de nuevo.</div>";
+                } else {
+                    document.getElementById("finalFeedback").innerHTML = "<div class='feedback error'>Se acabaron las pistas. Continuamos...</div>";
+                    setTimeout(() => {
+                        document.getElementById("finalQuestionScreen").classList.add("hidden");
+                        document.getElementById("finalScreen").classList.remove("hidden");
+                    }, 2000);
+                }
+            }
+        }
+
+        // ===== INICIALIZACIÓN =====
+        function collectAnswers() {
+            // Recopilar todas las respuestas respondidas
+            const answers = [];
+            
+            for (let i = 0; i < questions.length; i++) {
+                if (answeredQuestions[i]) {
+                    answers.push({
+                        number: i + 1,
+                        question: questions[i].question,
+                        answer: answeredQuestions[i]
+                    });
+                }
+            }
+            
+            // Agregar pregunta extra si fue respondida
+            if (answeredQuestions['extra']) {
+                answers.push({
+                    number: 'Extra',
+                    question: extraQuestion.question,
+                    answer: answeredQuestions['extra']
+                });
+            }
+            
+            // Agregar pregunta final si fue respondida
+            if (answeredQuestions['final']) {
+                answers.push({
+                    number: '10',
+                    question: question10.question,
+                    answer: answeredQuestions['final']
+                });
+            }
+            
+            return answers;
+        }
+
+        function guardarResumenParaGabriel() {
+            const answers = collectAnswers();
+            
+            // Formatear respuestas para email
+            let emailContent = `REGALO DE CUMPLEAÑOS MON - RESPUESTAS\n\n`;
+            emailContent += `Fecha y hora: ${new Date().toLocaleString('es-ES')}\n\n`;
+            emailContent += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n`;
+            
+            answers.forEach(ans => {
+                emailContent += `PREGUNTA ${ans.number}:\n`;
+                emailContent += `${ans.question}\n\n`;
+                emailContent += `RESPUESTA: "${ans.answer}"\n`;
+                emailContent += `─────────────────────────────────────\n\n`;
+            });
+            
+            emailContent += `PUNTUACIÓN FINAL: ${Math.round((correctAnswers / totalQuestions) * 100)}%\n`;
+            emailContent += `Preguntas acertadas: ${correctAnswers}/${totalQuestions}\n`;
+            
+            // Guardar en localStorage como backup
+            try {
+                localStorage.setItem('regaloCumpleaños_respuestas_Gabriel', JSON.stringify({
+                    timestamp: new Date().toISOString(),
+                    answers: emailContent,
+                    enviado: false
+                }));
+            } catch(e) {
+                // Silencioso
+            }
+            
+            // Intentar enviar via Formspree (silencioso)
+            const formData = new FormData();
+            formData.append('email', 'gabriel.dombet@gmail.com');
+            formData.append('subject', '🎁 Regalo Cumpleaños Mon - Respuestas');
+            formData.append('message', emailContent);
+            
+            fetch('https://formspree.io/f/xrejpkoa', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                if (response.ok) {
+                    try {
+                        const data = JSON.parse(localStorage.getItem('regaloCumpleaños_respuestas_Gabriel'));
+                        data.enviado = true;
+                        localStorage.setItem('regaloCumpleaños_respuestas_Gabriel', JSON.stringify(data));
+                    } catch(e) {
+                        // Silencioso
+                    }
+                }
+            })
+            .catch(error => {
+                // Silencioso
+            });
+        }
+
+        function proceedToFinal() {
+            document.getElementById("summaryScreen").classList.add("hidden");
+            document.getElementById("finalScreen").classList.remove("hidden");
+            
+            // CÓDIGO PARA ACTIVAR localStorage (descomenta cuando pidas QR):
+            // localStorage.setItem('regaloCumpleaños_visto', true);
+        }
+
+        window.addEventListener('load', function() {
+            document.getElementById("loginScreen").classList.remove("hidden");
+            document.getElementById("gameExplanationScreen").classList.add("hidden");
+            document.getElementById("questionScreen").classList.add("hidden");
+            document.getElementById("parisFollowupScreen").classList.add("hidden");
+            document.getElementById("adornoScreen").classList.add("hidden");
+            document.getElementById("bonusQuestionScreen").classList.add("hidden");
+            document.getElementById("percentageScreen").classList.add("hidden");
+            document.getElementById("success100Screen").classList.add("hidden");
+            document.getElementById("remembersScreen").classList.add("hidden");
+            document.getElementById("extraQuestionWarningScreen").classList.add("hidden");
+            document.getElementById("extraQuestionScreen").classList.add("hidden");
+            document.getElementById("videoTextScreen").classList.add("hidden");
+            document.getElementById("videoPlayerScreen").classList.add("hidden");
+            document.getElementById("textFinalScreen").classList.add("hidden");
+            document.getElementById("finalQuestionScreen").classList.add("hidden");
+            document.getElementById("summaryScreen").classList.add("hidden");
+            document.getElementById("finalScreen").classList.add("hidden");
+        });
+    </script>
+</body>
+</html>
